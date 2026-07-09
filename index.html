@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 AI 연애상담 챗봇</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#ffe6f0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:450px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    color:#ff4081;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    background:#ff4081;
+    color:white;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e91e63;
+}
+
+#result{
+    margin-top:20px;
+}
+
+.answer{
+    background:#fff0f5;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>💕 AI 연애상담 챗봇</h2>
+
+<input id="question" placeholder="질문을 입력하세요">
+
+<button onclick="chat()">상담하기</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const data={
+
+"남자친구가 연락이 없어요":[
+"조금 기다려 보세요.",
+"상대방도 바쁠 수 있습니다.",
+"너무 재촉하지 않는 것이 좋습니다.",
+"차분하게 이유를 물어보세요.",
+"감정보다 대화를 먼저 해보세요."
+],
+
+"여자친구가 화났어요":[
+"무슨 일이 있었는지 물어보세요.",
+"진심으로 사과해 보세요.",
+"변명보다는 공감이 중요합니다.",
+"시간을 조금 주는 것도 좋습니다.",
+"차분하게 대화해 보세요."
+],
+
+"고백해도 될까요":[
+"상대의 마음을 먼저 살펴보세요.",
+"좋은 분위기에서 고백해 보세요.",
+"진심을 담아 이야기하세요.",
+"결과보다 용기가 중요합니다.",
+"자신감을 가져보세요."
+],
+
+"헤어져야 할까요":[
+"힘든 이유를 먼저 정리해 보세요.",
+"대화로 해결 가능한지 생각해 보세요.",
+"행복한 순간이 더 많은지 돌아보세요.",
+"신뢰가 남아 있는지 확인해 보세요.",
+"최종 결정은 신중하게 하세요."
+],
+
+"짝사랑이 힘들어요":[
+"너무 자신을 힘들게 하지 마세요.",
+"상대를 천천히 알아가 보세요.",
+"좋은 친구가 되는 것도 방법입니다.",
+"자신의 삶도 소중히 여기세요.",
+"언젠가는 좋은 인연을 만날 수 있습니다."
+]
+
+};
+
+function chat(){
+
+let q=document.getElementById("question").value.trim();
+let result=document.getElementById("result");
+
+result.innerHTML="";
+
+if(data[q]){
+
+data[q].forEach((a,i)=>{
+result.innerHTML+=`<div class="answer">💖 ${i+1}. ${a}</div>`;
+});
+
+}else{
+
+result.innerHTML="<div class='answer'>🤖 죄송합니다. 아직 학습되지 않은 질문입니다.</div>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
